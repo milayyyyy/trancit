@@ -33,9 +33,10 @@ JEEPNEY_CODE_CHOICES = [
     ]
 
 TRANSPORT_CHOICES = [
-        ('Jeepney', 'Jeepney'),
-        ('Taxi', 'Taxi'),
-        ('Motorcycle', 'Motorcycle'),
+        ('driving', 'Driving'),
+        ('walking', 'Walking'),
+        ('cycling', 'Cycling'),
+        ('driving-traffic', 'Driving (Traffic)'),
 ]
 
 class Route(models.Model):
@@ -51,7 +52,7 @@ class Route(models.Model):
     transport_type = models.CharField(
         max_length=50,
         choices=TRANSPORT_CHOICES,
-        default='Jeepney',
+        default='driving',
     )
     code = models.CharField(
         max_length=10,

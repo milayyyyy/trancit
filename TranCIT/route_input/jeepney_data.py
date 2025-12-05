@@ -8,6 +8,121 @@ LANDMARKS = {
     "E-Mall": (10.2983, 123.8937),
     "Leon Kilat": (10.2966, 123.8963),
 
+    # 12L Specific - Labangon/Tisa/Ayala Route (Google Maps accurate stops)
+    "Ayala Road": (10.3185, 123.9040),  # Road leading to Ayala Center
+    "Ayala Terminal": (10.3192, 123.9055),  # Ayala Center PUJ Terminal
+    "Metro Ayala": (10.3190, 123.9055),  # Metro Ayala area
+    "Banawa": (10.3130, 123.8850),  # Banawa intersection
+    "Banawa Public Market": (10.3125, 123.8840),
+    "Convergys Banawa": (10.3128, 123.8835),  # Convergys office Banawa
+    "Vicente Sotto Hospital": (10.3085, 123.8920),  # Vicente Sotto Memorial Medical Center
+    "Mango Square Mall": (10.3115, 123.8965),  # Mango Square Mall
+    "Labangon": (10.2985, 123.8760),  # Labangon area
+    "Labangon Public Market": (10.2975, 123.8775),  # 12L stop - 350m walk from CIT-U
+    "Labangon Elementary School": (10.2970, 123.8765),  # 12L key stop near CIT-U
+    "Tres de Abril Street": (10.2965, 123.8810),  # 12L stop
+    "PLDT": (10.3010, 123.8875),  # PLDT office along route
+    "J Alcantara": (10.3000, 123.8916),  # J. Alcantara St
+    "University of San Carlos South Campus": (10.3005, 123.8880),  # USC South Campus
+    "Calamba Cemetery": (10.3050, 123.8900),  # Calamba Cemetery
+    "Horizons 101": (10.3125, 123.8975),  # Horizons 101 building
+    "Fooda Saversmart": (10.3140, 123.8985),  # Fooda Saversmart store
+    "University of San Carlos North Campus": (10.3155, 123.8995),  # USC North/Talamban area
+    "Colegio De La Inmaculada Concepcion": (10.3165, 123.9015),  # CIC school
+    "N. Bacalso Avenue": (10.2960, 123.8830),  # N. Bacalso Ave main road
+    "M. Velez St": (10.3120, 123.8870),  # M. Velez Street
+    "Katipunan St": (10.2955, 123.8795),  # Katipunan Street Labangon
+    
+    # Common Missing Landmarks (used by multiple routes)
+    "Cebu City Medical Center": (10.2970, 123.8880),  # CCMC
+    "South Bus Terminal": (10.2965, 123.8895),  # CSBT
+    "Cathedral": (10.2948, 123.9015),  # Cebu Metropolitan Cathedral
+    "Plaza Independencia": (10.2930, 123.9055),  # Historic plaza
+    "P. del Rosario": (10.2985, 123.8970),  # P. del Rosario St
+    "Sikatuna St": (10.3080, 123.8945),  # Sikatuna Street
+    "Imus Ave": (10.3005, 123.9045),  # Imus Avenue
+    "Museo Sugbo": (10.2955, 123.9030),  # Museo Sugbo
+    "Mango Ave": (10.3105, 123.8960),  # Mango Avenue
+    "B. Rodriguez St": (10.3080, 123.8900),  # B. Rodriguez Street
+    
+    # North Cebu / Mandaue / Talamban Area
+    "North Bus Terminal": (10.3115, 123.9135),  # North Bus Terminal
+    "Parkmall": (10.3320, 123.9420),  # Parkmall Mandaue
+    "White Gold": (10.3080, 123.9120),  # White Gold Club
+    "Banilad": (10.3380, 123.9050),  # Banilad area
+    "UC Banilad": (10.3400, 123.9040),  # University of Cebu Banilad
+    "USC Talamban": (10.3550, 123.9100),  # USC Talamban Campus
+    "Gaisano Country Mall": (10.3420, 123.9055),  # Country Mall
+    "Gaisano Grand Talamban": (10.3580, 123.9080),  # Gaisano Grand Talamban
+    "Talamban Gym": (10.3600, 123.9070),  # Talamban Gym
+    "Pit-os": (10.3750, 123.9000),  # Pit-os Talamban
+    "Tintay": (10.3650, 123.9050),  # Tintay area
+    "Foodland": (10.3450, 123.9060),  # Foodland Banilad
+    "Banilad Town Centre (BTC)": (10.3410, 123.9045),  # BTC
+    "BIR": (10.3250, 123.9030),  # BIR Office
+    "Echavez St": (10.3100, 123.8980),  # Gen. Echavez St
+    
+    # Mandaue / A.S. Fortuna Area
+    "A.S. Fortuna St": (10.3300, 123.9300),  # A.S. Fortuna Street
+    "J Centre Mall": (10.3280, 123.9350),  # J Centre Mall
+    "Oftana Suites": (10.3260, 123.9320),  # Oftana Suites
+    "Mandaue Public Market": (10.3350, 123.9380),  # Mandaue Public Market
+    "Ouano Ave": (10.3280, 123.9400),  # Ouano Avenue
+    "Cebu Doctors University": (10.3340, 123.9410),  # CDU
+    
+    # Guadalupe / Banawa Area
+    "Guadalupe Church": (10.3050, 123.8820),  # Guadalupe Church
+    "Fooda Guadalupe": (10.3045, 123.8815),  # Fooda Guadalupe
+    "PRC": (10.3060, 123.8850),  # PRC Office
+    
+    # Pasil / San Nicolas Area
+    "C. Padilla St": (10.2940, 123.8980),  # C. Padilla Street
+    "Carlock St": (10.2935, 123.8970),  # Carlock Street
+    "Spolarium St": (10.2928, 123.8965),  # Spolarium Street
+    "Pasil": (10.2920, 123.8955),  # Pasil area
+    "Pasil Fish Market": (10.2918, 123.8950),  # Pasil Fish Market
+    "San Nicolas Church": (10.2915, 123.8960),  # San Nicolas Church
+    "Jai-Alai": (10.2945, 123.8985),  # Jai-Alai area
+    
+    # Pardo / South Cebu Area
+    "Pardo Church": (10.2750, 123.8650),  # Pardo Church
+    "Tagunol": (10.2800, 123.8700),  # Tagunol area
+    "Alumnos": (10.2780, 123.8680),  # Alumnos
+    
+    # Pier Area
+    "Pier 1": (10.2970, 123.9080),  # Pier 1
+    "Pier 2": (10.3000, 123.9095),  # Pier 2
+    "Pier 6": (10.3080, 123.9150),  # Pier 6
+    
+    # Mactan / Lapu-Lapu Area
+    "Punta Engaño": (10.2700, 124.0100),  # Punta Engaño
+    "Shangri-La Mactan": (10.2680, 124.0050),  # Shangri-La Resort
+    "Cordova": (10.2550, 123.9550),  # Cordova
+    "Marigondon": (10.2850, 123.9800),  # Marigondon
+    "Mactan-Cebu International Airport": (10.3075, 123.9790),  # MCIA
+    "Pueblo Verde": (10.2900, 123.9900),  # Pueblo Verde
+    
+    # Consolacion Area
+    "Consolacion Church": (10.3780, 123.9580),  # Consolacion Church
+    "SM City Consolacion": (10.3800, 123.9600),  # SM Consolacion
+    "Fooda Consolacion": (10.3790, 123.9590),  # Fooda Consolacion
+    "Basak": (10.3700, 123.9500),  # Basak Consolacion
+    
+    # Lahug Area Extended
+    "Lahug": (10.3280, 123.8950),  # Lahug area
+    "Lakandula St": (10.2925, 123.8975),  # Lakandula Street
+    "Lapulapu St": (10.2930, 123.9000),  # Lapulapu Street
+    
+    # Other Missing
+    "Gaisano Capital South": (10.2800, 123.8750),  # Gaisano Capital South
+    "Abellana National School": (10.3030, 123.8940),  # Abellana National School
+    "Ayala": (10.3180, 123.9050),  # Ayala shorthand
+    "Country Mall": (10.3420, 123.9055),  # Country Mall alias
+    "University of the Visayas": (10.3100, 123.9200),  # UV Mandaue
+    "Mandaue City Hospital": (10.3380, 123.9400),  # Mandaue City Hospital
+    "Arch. Reyes Ave": (10.3150, 123.9020),  # Archbishop Reyes Ave
+    "Gen. Echavez St": (10.3100, 123.8980),  # General Echavez Street
+    
     # 01C Specific - Downtown/Colon
     "Colon": (10.2967, 123.9020),
     "Metro Colon": (10.2967, 123.8982),
@@ -264,7 +379,9 @@ LANDMARKS = {
     "Duljo Fatima": (10.2915, 123.8780),
     
     # Bulacao / Pardo Specifics
-    "CIT-U": (10.294079, 123.881184),
+    "CIT-U": (10.2941, 123.8812),  # 7VVJ+QFR, Natalio B. Bacalso Ave
+    "CIT-U Jeepney Stop": (10.2938, 123.8810),  # 7VXH+PP - Near N. Bacalso/Katipunan intersection, closest 12L stop to CIT-U
+    "N. Bacalso-Katipunan Junction": (10.2940, 123.8815),  # Intersection where 12L passes
     "St. Paul College (Bulacao)": (10.2640, 123.8515),
     "Citi Hardware (Bulacao)": (10.2675, 123.8530),
     "Prince Warehouse (Bulacao)": (10.2690, 123.8540),
@@ -296,8 +413,9 @@ LANDMARKS = {
     "Brgy Tisa": (10.3000, 123.8780),
     "Gaisano Tisa": (10.2990, 123.8770),
     "F. Llamas St": (10.2980, 123.8750),
-    "Salvador St": (10.3060, 123.8880), # Already added
+    "Salvador St": (10.3020, 123.8820), # Near B. Zubiri/Katipunan intersection
     "Salvador Extension": (10.3080, 123.8860),
+    "B. Zubiri Street": (10.3025, 123.8830), # Intersection near Salvador
     
     # Reclamation / Pier Area (12G/12I)
     "APM Mall": (10.3110, 123.9165), # Near SM
@@ -706,8 +824,60 @@ JEEPNEY_ROUTES = {
         "path": ["Punta Princesa", "F. Llamas St", "Brgy Tisa", "Gaisano Tisa", "Katipunan St", "Labangon Public Market", "Tres de Abril", "Citilink Terminal", "Cebu City Medical Center", "South Bus Terminal", "E-Mall", "ACT", "P. del Rosario", "USC Main", "Junquera St", "Colon", "Gaisano Main", "UV Main", "Colon Obelisk", "P. Burgos St", "USPF (Old Campus/Mabini)", "Cathedral", "F. Urdaneta St", "MJ Cuenco", "Legaspi Ext", "Plaza Independencia", "Fort San Pedro", "Sergio Osmena Blvd", "Pier 3", "Pier 4", "Pier 5", "Robinsons Galleria Cebu", "PCSO", "Sugbutel", "SM City", "North Bus Terminal", "Juan Luna Ave", "F. Cabahug St", "APM Mall", "Sergio Osmena Blvd", "Radisson Blu", "Sugbutel", "PCSO", "Robinsons Galleria Cebu", "Legaspi Ext", "Plaza Independencia", "Fort San Pedro", "Cathedral", "Basilica Sto Nino", "V. Gullas St", "Manalili St", "Manila Foodshoppe", "Pacific Tourist Inn", "Borromeo St", "Sanciangko St", "Aerol Pensione House", "Panganiban St", "Cebu City Medical Center", "N. Bacalso Ave", "Katipunan St", "Tres de Abril", "Punta Princesa"]
     },
     "12L": {
-        "description": "Labangon to Ayala via Banawa/Capitol",
-        "path": ["Punta Princesa Church", "Tres de Abril", "Salvador St", "Katipunan St", "N. Bacalso Ave", "V. Rama Ave", "B. Rodriguez St", "Fuente Osmena", "Robinsons Fuente", "Mango Ave", "Gen Maxilom Ext", "Gorordo", "Camp Sotero (Police Station)", "Ayala Center Cebu", "Harolds Hotel", "Escario St", "Capitol", "M. Velez St", "R. Duterte St", "Rustans Banawa", "Salvador Extension", "Katipunan St", "F. Llamas St", "Gaisano Tisa", "Brgy Tisa", "Punta Princesa", "Punta Princesa Church"]
+        "description": "Labangon/Punta Princesa to Ayala Center via Tres de Abril/N. Bacalso/Mango",
+        "path": [
+            # === LABANGON TO AYALA DIRECTION (Based on Google Maps accurate data) ===
+            "Punta Princesa Church",
+            "Punta Princesa",
+            "F. Llamas St",
+            "Gaisano Tisa",
+            "Brgy Tisa",
+            "Labangon Elementary School",  # Key stop near CIT-U
+            "Tres de Abril Street",
+            "N. Bacalso Avenue",
+            "PLDT",
+            "J Alcantara",
+            "University of San Carlos South Campus",  # USC South
+            "Calamba Cemetery",
+            "Vicente Sotto Hospital",
+            "Mango Square Mall",
+            "Horizons 101",
+            "Fooda Saversmart",
+            "University of San Carlos North Campus",  # USC North/Talamban
+            "Colegio De La Inmaculada Concepcion",
+            "Ayala Center Cebu",
+            # === AYALA TO LABANGON DIRECTION ===
+            "Harolds Hotel",
+            "Escario St",
+            "Capitol",  # Cebu Provincial Capitol
+            "M. Velez St",
+            "Banawa",
+            "R. Duterte St",
+            "Rustans Banawa",
+            "Convergys Banawa",
+            "Salvador Extension",
+            "Salvador St",  # Continues to Katipunan
+            "Katipunan St",
+            "F. Llamas St",
+            "Gaisano Tisa",  # Gaisano Capital Tisa
+            "Brgy Tisa",
+            "Punta Princesa",
+            "Punta Princesa Church"
+        ],
+        # Key stops for route matching
+        "key_stops": {
+            "labangon_to_ayala": [
+                "Labangon Elementary School", "Tres de Abril Street", "N. Bacalso Avenue",
+                "University of San Carlos South Campus", "Vicente Sotto Hospital", 
+                "Mango Square Mall", "University of San Carlos North Campus", "Ayala Center Cebu"
+            ],
+            "ayala_to_labangon": [
+                "Ayala Center Cebu", "Colegio De La Inmaculada Concepcion", 
+                "University of San Carlos North Campus", "Mango Square Mall",
+                "Vicente Sotto Hospital", "University of San Carlos South Campus",
+                "N. Bacalso Avenue", "Tres de Abril Street", "Labangon Elementary School"
+            ]
+        }
     },
     "12D": {
         "description": "Labangon to Colon via Katipunan",
@@ -830,5 +1000,62 @@ JEEPNEY_ROUTES = {
     "MI-04B": {
         "description": "Tamiya (MEPZ 2) to MEPZ 1 via City Hall",
         "path": ["Tamiya Terminal", "Robinsons Supermarket (Mactan)", "MV Patalinghug Ave", "Crown Regency Suites (Mactan)", "Gaisano Island Mall", "Lapu-Lapu City Hall", "Dulcinea Hotel", "SSS Lapu-Lapu", "The Bellavista Hotel", "Goldberry Suites", "Pusok", "Marina Mall", "Savemore Mactan", "MEPZ 1 Gates", "Marina Mall", "Savemore Mactan", "Pusok", "The Bellavista Hotel", "Goldberry Suites", "SSS Lapu-Lapu", "Lapu-Lapu City Hall", "Gaisano Island Mall", "MV Patalinghug Ave", "Crown Regency Suites (Mactan)", "Pueblo Verde", "Robinsons Supermarket (Mactan)", "Tamiya Terminal"]
+    },
+    # === ADDITIONAL ROUTES FROM OFFICIAL DATA ===
+    "01L": {
+        "description": "Private to SM/Ayala via Colon/Pier",
+        "path": ["Private", "Leon Kilat", "P. del Rosario", "Colon", "Mabini", "Plaza Independencia", "Pier 1", "Pier 2", "Pier 3", "Pier 4", "SM City", "Ayala Center Cebu", "Hipodromo", "MJ Cuenco", "A. Bonifacio St", "Sanciangko St", "Leon Kilat", "Private"]
+    },
+    "06D": {
+        "description": "Guadalupe-Singson to Carbon via Capitol",
+        "path": ["Singson", "Magallanes (Guadalupe)", "A. Abellana St", "M. Velez St", "Capitol", "Fuente Osmena", "Jones (Osmena Blvd)", "Plaridel St", "Magallanes St", "City Hall", "MCWD", "City Hall", "Magallanes St", "Jones (Osmena Blvd)", "Capitol", "M. Velez St", "Singson"]
+    },
+    "06F": {
+        "description": "Guadalupe to Carbon via Capitol/Fuente",
+        "path": ["Guadalupe Church", "V. Rama Ave", "Fooda Guadalupe", "R. Duterte St", "M. Velez St", "Capitol", "Jones (Osmena Blvd)", "Cebu Doctors Hospital", "Fuente Osmena", "Robinsons Fuente", "Crown Regency", "Abellana Sports Complex", "Cebu Normal University", "SSS", "GV Tower Hotel", "Metro Colon", "Plaridel St", "Carbon Market", "Progreso St", "City Hall", "Basilica Sto Nino", "La Nueva (City Hall)", "MCWD", "Metro Colon", "Central Bank", "Abellana Sports Complex", "Crown Regency", "Robinsons Fuente", "Fuente Osmena", "Cebu Doctors Hospital", "Capitol", "Escario St", "M. Velez St", "R. Duterte St", "V. Rama Ave", "Fooda Guadalupe", "Guadalupe Church"]
+    },
+    "07D": {
+        "description": "Banawa to Carbon via Capitol/Colon",
+        "path": ["Banawa", "R. Duterte St", "Capitol", "Fuente Osmena", "Robinsons Fuente", "Crown Regency", "Jones (Osmena Blvd)", "Metro Colon", "Magallanes St", "Basilica Sto Nino", "Colon", "Jones (Osmena Blvd)", "Abellana Sports Complex", "Cebu Normal University", "Crown Regency", "Robinsons Fuente", "Fuente Osmena", "Capitol", "M. Velez St", "R. Duterte St", "Rustans Banawa", "Banawa"]
+    },
+    "07E": {
+        "description": "Banawa to Colon via V. Rama/B. Rodriguez",
+        "path": ["Banawa", "V. Rama Ave", "B. Rodriguez St", "Vicente Sotto Hospital", "Fuente Osmena", "Robinsons Fuente", "Crown Regency", "Jones (Osmena Blvd)", "Abellana Sports Complex", "Cebu Normal University", "SSS", "Metro Colon", "Plaridel St", "City Hall", "Basilica Sto Nino", "La Nueva (City Hall)", "MCWD", "Metro Colon", "Colon", "Jones (Osmena Blvd)", "Abellana Sports Complex", "Cebu Normal University", "Crown Regency", "Robinsons Fuente", "Fuente Osmena", "B. Rodriguez St", "Vicente Sotto Hospital", "V. Rama Ave", "Banawa"]
+    },
+    "09C": {
+        "description": "Basak to Cathedral via N. Bacalso",
+        "path": ["Quiot (Basak Ibabao)", "Sabellano St", "Bayanihan Village", "Basak Pardo", "Mambaling", "Shopwise Mambaling", "Fooda Mambaling", "Mambaling Flyover", "CIT-U", "SCSIT", "Citilink Terminal", "Cebu City Medical Center", "South Bus Terminal", "E-Mall", "P. del Rosario", "USC Main", "Sikatuna St", "Colon Obelisk", "P. Burgos St", "Shamrock (P. Burgos)", "USPF (Old Campus/Mabini)", "Cathedral", "Basilica Sto Nino", "Magellan's Cross", "City Hall", "D. Jakosalem St", "Magallanes St", "Carbon Market", "USJR", "Tres de Abril", "C. Padilla St", "R. Padilla St", "CIT-U", "N. Bacalso Ave", "Mambaling Flyover", "Mambaling", "Fooda Mambaling", "Shopwise Mambaling", "Basak Pardo", "Bayanihan Village", "Sabellano St", "Quiot (Basak Ibabao)"]
+    },
+    "10H": {
+        "description": "Bulacao to SM City via Sikatuna/T. Padilla",
+        "path": ["St. Paul College (Bulacao)", "Pardo Church", "Basak Pardo", "Mambaling", "CIT-U", "SCSIT", "Citilink Terminal", "Cebu City Medical Center", "South Bus Terminal", "E-Mall", "ACT", "P. del Rosario", "Sikatuna St", "T. Padilla", "White Gold", "SM City", "White Gold", "Cebu City Civil Registrar", "DSWD", "Imus Ave", "MJ Cuenco", "NSO (PSA)", "Legaspi St", "Cathedral", "Manalili St", "Borromeo St", "Sanciangko St", "Aerol Pensione House", "Cebu City Medical Center", "Citilink Terminal", "SCSIT", "Napolcom", "CIT-U", "Mambaling", "Shopwise Mambaling", "Basak Pardo", "Pardo Church", "St. Paul College (Bulacao)"]
+    },
+    "11D": {
+        "description": "Inayawan to Colon via Manalili/Taboan",
+        "path": ["Inayawan Church", "Pardo", "N. Bacalso Ave", "C. Padilla St", "Colon", "Mabini", "Magallanes St", "Tabo-an Market", "N. Bacalso Ave", "Pardo", "Inayawan Church"]
+    },
+    "14B": {
+        "description": "Lahug to Carbon via Gorordo/Escario/Capitol",
+        "path": ["Lahug", "Gorordo", "Escario St", "Capitol", "Jones (Osmena Blvd)", "Carbon Market", "Basilica Sto Nino", "Capitol", "Jones (Osmena Blvd)", "Capitol", "Escario St", "Gorordo", "Lahug"]
+    },
+    "21B": {
+        "description": "Ibabao-Mandaue to Ayala via Jones",
+        "path": ["Ibabao (Estancia)", "Maguikay Flyover", "Highway", "Mabolo Church", "Juan Luna Ave", "Ayala Center Cebu", "Gorordo", "Mango Ave", "Fuente Osmena", "Jones (Osmena Blvd)", "Plaza Independencia", "White Gold", "SM City", "Juan Luna Ave", "Highway", "Ibabao (Estancia)"]
+    },
+    "22B": {
+        "description": "Ibabao-Mandaue to Ayala via Jones/Recla",
+        "path": ["Ibabao (Estancia)", "Maguikay Flyover", "Highway", "Mabolo Church", "Juan Luna Ave", "Ayala Center Cebu", "Gorordo", "Mango Ave", "Fuente Osmena", "Jones (Osmena Blvd)", "Plaza Independencia", "White Gold", "SM City", "Juan Luna Ave", "Highway", "Ibabao (Estancia)"]
+    },
+    "24A": {
+        "description": "Consolacion to SM/White Gold via Highway",
+        "path": ["Consolacion Church", "SM City Consolacion", "Fooda Consolacion", "Corner Canduman", "Basak", "Insular Square", "Pacific Mall", "Super Metro Mandaue", "Highway", "Tipolo", "Wireless", "Subangdaku", "Innodata", "Mabolo Church", "SM City", "White Gold", "SM City", "SM Hypermarket", "North Bus Terminal", "Wireless", "Subangdaku", "Tipolo", "Highway", "AS. Fortuna St", "Maguikay Flyover", "Pacific Mall", "Super Metro Mandaue", "Paknaan", "Basak", "Corner Canduman", "Consolacion Church", "Fooda Consolacion", "SM City Consolacion", "Bagong Daan"]
+    },
+    "25": {
+        "description": "Liloan to White Gold via Consolacion/SM",
+        "path": ["Liloan", "Consolacion Church", "SM City Consolacion", "Fooda Consolacion", "Jagobiao", "Canduman", "Basak", "Insular Square", "Paknaan", "Super Metro Mandaue", "Pacific Mall", "DFA Mandaue", "Maguikay Flyover", "Highway", "Coca Cola Plant", "San Miguel Brewery", "Lopez Jaena St", "Tipolo", "Wireless", "Albano St", "North Bus Terminal", "M. Logarta Ave", "SM Hypermarket", "SM City", "F. Cabahug St", "Sergio Osmena Blvd", "Gen Maxilom Ext", "Robinsons Galleria Cebu", "A. Soriano Ave", "White Gold", "A. Soriano Ave", "SM City", "F. Cabahug St", "M. Logarta Ave", "SM Hypermarket", "North Bus Terminal", "Wireless Flyover", "Lopez Jaena St", "Tipolo", "San Miguel Brewery", "Coca Cola Plant", "Highway", "Maguikay Flyover", "DFA Mandaue", "Super Metro Mandaue", "Pacific Mall", "Paknaan", "Basak", "Canduman", "Jagobiao", "Fooda Consolacion", "SM City Consolacion", "Liloan"]
+    },
+    "41": {
+        "description": "Tabunok to Colon via Mambaling/Pasil",
+        "path": ["Tabunok", "Mambaling", "C. Padilla St", "Pasil", "C. Padilla St", "Gaisano Capital South", "Colon", "Borromeo St", "Tabo-an Market", "N. Bacalso Ave", "Mambaling", "Tabunok"]
     },
 }

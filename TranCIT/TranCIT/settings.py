@@ -24,15 +24,27 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 ORS_API_KEY = os.getenv("ORS_API_KEY")
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+# Google Maps API Key (get from https://console.cloud.google.com/)
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY")
+
+# Mapbox Access Token (get from https://account.mapbox.com/)
+MAPBOX_ACCESS_TOKEN = os.getenv("MAPBOX_ACCESS_TOKEN")
+
+# RoutePH API Key (optional, free tier available at https://routeph.com/)
+ROUTEPH_API_KEY = os.getenv("ROUTEPH_API_KEY")
+
 if DATABASE_URL:
+    # Transaction mode pooler (port 6543) - better for Django
     DATABASES = {
         'default': dj_database_url.config(
             default=DATABASE_URL,
-            conn_max_age=1800,
+            conn_max_age=0,  # Don't persist connections in transaction mode
             ssl_require=True
         )
     }
-    print("INFO: Using Supabase PostgreSQL database.")
+    # Disable server-side cursors for transaction mode
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+    print("INFO: Using Supabase PostgreSQL database (transaction mode).")
 else:
     DATABASES = {
         'default': {

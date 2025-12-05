@@ -9,7 +9,26 @@
   <link rel="stylesheet" href="{% static 'route_input/css/left_panel.css' %}">
   <link rel="stylesheet" href="{% static 'route_input/css/right_panel.css' %}">
   <link rel="stylesheet" href="{% static 'route_input/css/notif_styles.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  
+  <!-- Mapbox CSS -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css" rel="stylesheet">
+  
+  <!-- Map configuration -->
+  <script>
+    window.MAPBOX_ACCESS_TOKEN = "{{ mapbox_access_token|default:'' }}";
+    window.GOOGLE_MAPS_API_KEY = "{{ google_maps_api_key|default:'' }}";
+    window.MAP_CONFIG = {
+      centerLat: {{ map_center_lat|default:"10.3157" }},
+      centerLon: {{ map_center_lon|default:"123.8854" }},
+      originLat: {% if origin_lat %}{{ origin_lat }}{% else %}null{% endif %},
+      originLon: {% if origin_lon %}{{ origin_lon }}{% else %}null{% endif %},
+      destLat: {% if dest_lat %}{{ dest_lat }}{% else %}null{% endif %},
+      destLon: {% if dest_lon %}{{ dest_lon }}{% else %}null{% endif %},
+      originText: "{{ get_origin_text|default:''|escapejs }}",
+      destText: "{{ get_destination_text|default:''|escapejs }}"
+    };
+  </script>
 </head>
 <body>
 
@@ -59,9 +78,17 @@
       <div class="drag-handle"></div>
 
       <div class="panel-content">
-          <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-              <button type="button" id="modePlanBtn" class="btn btn-sm primary" style="flex: 1;">Plan Route</button>
-              <button type="button" id="modeExploreBtn" class="btn btn-sm" style="flex: 1; background-color: #f0f0f0; color: #333;">Route Explorer</button>
+          <!-- Mode Tabs - Single Line with 3 options -->
+          <div class="mode-tabs">
+              <button type="button" id="modePlanBtn" class="btn primary" data-tab="plan">
+                  <i class="fa-solid fa-route"></i> Plan
+              </button>
+              <button type="button" id="modeExploreBtn" class="btn" data-tab="explore">
+                  <i class="fa-solid fa-compass"></i> Explore
+              </button>
+              <button type="button" id="modeSuggestionsBtn" class="btn" data-tab="suggestions">
+                  <i class="fa-solid fa-bus"></i> Jeepneys
+              </button>
           </div>
 
           <div id="planRouteSection">
@@ -71,40 +98,53 @@
                 {% csrf_token %}
                 <input type="hidden" name="form_type" value="plan_route">
 
-                <div class="location-swap-wrapper">
-                    <label for="{{ form.origin.id_for_label }}">Current Location</label>
-                    <input type="text" name="{{ form.origin.name }}" id="{{ form.origin.id_for_label }}"
-                           placeholder="Your current location"
-                           value="{{ get_origin_text|default_if_none:form.origin.value }}"
-                           {% if form.origin.field.required %}required{% endif %}
-                           class="form-control">
-
-                    <div class="pin-controls" style="margin-top: 5px;">
-                        <button type="button" id="pinOriginBtn" class="btn btn-sm">
-                            <i class="fa-solid fa-map-pin"></i> Pin Origin on Map
-                        </button>
+                <!-- Combined Origin & Destination Card -->
+                <div class="location-card">
+                    <!-- Origin Section -->
+                    <div class="location-input origin-section">
+                        <label for="{{ form.origin.id_for_label }}">
+                            <i class="fa-solid fa-circle" style="color: #16a34a; font-size: 10px;"></i> Starting Point
+                        </label>
+                        <div class="input-row">
+                            <input type="text" name="{{ form.origin.name }}" id="{{ form.origin.id_for_label }}"
+                                   placeholder="Search location..."
+                                   value="{{ get_origin_text|default_if_none:form.origin.value }}"
+                                   {% if form.origin.field.required %}required{% endif %}
+                                   class="form-control location-autocomplete"
+                                   autocomplete="off">
+                            <button type="button" id="pinOriginBtn" class="pin-btn" title="Pin on Map">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </button>
+                        </div>
+                        <div id="originSuggestions" class="location-suggestions"></div>
                     </div>
 
-                    <button type="button" id="swapLocationsBtn" class="swap-btn" title="Swap Origin and Destination">
-                        <i class="fa-solid fa-arrows-up-down"></i>
-                    </button>
-
-                    <div class="divider">──────────  or  ──────────</div>
-                    <button type="button" id="detectLocationBtn" class="btn btn-sm">
-                      <i class="fa-solid fa-location-crosshairs"></i> Detect My Location
-                    </button>
-
-                    <label for="{{ form.destination.id_for_label }}">Where do you want to go?</label>
-                    <div class="destination-input-group">
-                        <input type="text" name="{{ form.destination.name }}" id="{{ form.destination.id_for_label }}"
-                               placeholder="Enter your destination"
-                               value="{{ get_destination_text|default_if_none:form.destination.value }}"
-                               {% if form.destination.field.required %}required{% endif %}
-                               class="form-control">
-                        <button type="button" id="pinDestinationBtn" class="btn btn-sm">
-                            <i class="fa-solid fa-map-pin"></i> Pin Destination on Map
+                    <!-- Divider with swap button -->
+                    <div class="location-divider">
+                        <div class="divider-line"></div>
+                        <button type="button" id="swapLocationsBtn" class="swap-btn" title="Swap locations">
+                            <i class="fa-solid fa-arrows-up-down"></i>
                         </button>
-                        <div id="destinationSuggestions" class="destination-suggestions" style="display: none;"></div>
+                        <div class="divider-line"></div>
+                    </div>
+
+                    <!-- Destination Section -->
+                    <div class="location-input destination-section">
+                        <label for="{{ form.destination.id_for_label }}">
+                            <i class="fa-solid fa-location-dot" style="color: #dc2626; font-size: 12px;"></i> Destination
+                        </label>
+                        <div class="input-row">
+                            <input type="text" name="{{ form.destination.name }}" id="{{ form.destination.id_for_label }}"
+                                   placeholder="Search destination..."
+                                   value="{{ get_destination_text|default_if_none:form.destination.value }}"
+                                   {% if form.destination.field.required %}required{% endif %}
+                                   class="form-control location-autocomplete"
+                                   autocomplete="off">
+                            <button type="button" id="pinDestinationBtn" class="pin-btn" title="Pin on Map">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </button>
+                        </div>
+                        <div id="destinationSuggestions" class="location-suggestions"></div>
                     </div>
                 </div>
                 
@@ -116,55 +156,99 @@
                   {% if form.destination.errors %}{{ form.destination.errors }}{% endif %}
                 </span>
 
-                <label for="{{ form.transport_type.id_for_label }}">Transportation Type</label>
-                {{ form.transport_type }}
-                <span class="error" id="error-transport-type">
-                  {% if form.transport_type.errors %}{{ form.transport_type.errors }}{% endif %}
-                </span>
+                <!-- Transport Type -->
+                <div class="transport-type-wrapper" style="margin-top: 20px; font-family: Arial, Helvetica, sans-serif !important;">
+                    <label for="id_transport_type" style="font-family: Arial, Helvetica, sans-serif !important;">
+                        🚌 <span>Transportation Type</span>
+                    </label>
+                    <select name="transport_type" id="id_transport_type" class="form-control transport-select" required
+                            style="font-family: Arial, Helvetica, sans-serif !important; -webkit-appearance: menulist; -moz-appearance: menulist;">
+                        <option value="" style="font-family: Arial, Helvetica, sans-serif !important;">Choose Transport Type</option>
+                        <option value="driving" style="font-family: Arial, Helvetica, sans-serif !important;">Driving</option>
+                        <option value="walking" style="font-family: Arial, Helvetica, sans-serif !important;">Walking</option>
+                        <option value="cycling" style="font-family: Arial, Helvetica, sans-serif !important;">Cycling</option>
+                        <option value="driving-traffic" style="font-family: Arial, Helvetica, sans-serif !important;">Driving (Traffic)</option>
+                    </select>
+                    <span class="error" id="error-transport-type">
+                      {% if form.transport_type.errors %}{{ form.transport_type.errors }}{% endif %}
+                    </span>
+                </div>
 
-                <div class="form-actions" style="margin-top: 10px;">
+                <!-- Action Buttons -->
+                <div class="form-actions">
                   <button type="submit" class="btn primary" id="navigateBtn">
                     <i class="fa-solid fa-route"></i> Navigate Route
                   </button>
-                  <button type="button" class="btn" id="resetFormBtn" style="background-color: #6c757d; color: white;">
-                    <i class="fa-solid fa-times"></i> Reset
+                  <button type="button" class="btn" id="resetFormBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
                   </button> 
                 </div>
 
-                <div id="resultsDisplay">
-                    <div class="result-item">
-                         <label>Transport</label>
-                         <p id="calculatedTransport">
-                             {% if calculated_distance %} {{ request.GET.transport_type }} {% else %} -- {% endif %}
-                         </p>
+                <!-- Hidden fields for form data -->
+                <div id="resultsDisplay" style="display: none;">
+                    <input type="hidden" id="calculatedTransport" value="">
+                    <input type="hidden" id="calculatedFare" value="0">
+                    <input type="hidden" id="calculatedStudentFare" value="0">
+                    <input type="hidden" id="calculatedTime" value="0">
+                    <input type="hidden" id="calculatedDistance" value="0">
+                </div>
+
+                <!-- Google Maps Route Options - Clean UI -->
+                <div id="googleRoutesContainer" style="display: none; margin-top: 15px;">
+                    <!-- Route Mode Tabs -->
+                    <div class="route-mode-tabs">
+                        <button type="button" id="btnTransitRoute" class="route-tab active" data-mode="transit">
+                            <i class="fa-solid fa-bus"></i>
+                            <span>Transit</span>
+                        </button>
+                        <button type="button" id="btnDrivingRoute" class="route-tab" data-mode="driving">
+                            <i class="fa-solid fa-car"></i>
+                            <span>Drive</span>
+                        </button>
+                        <button type="button" id="btnWalkingRoute" class="route-tab" data-mode="walking">
+                            <i class="fa-solid fa-person-walking"></i>
+                            <span>Walk</span>
+                        </button>
                     </div>
-                    <div class="result-item">
-                        <label>Est. Fare</label>
-                        <p id="calculatedFare">
-                            {% if calculated_fare is not None %} Php {{ calculated_fare|floatformat:2 }} {% else %} Php 0.00 {% endif %}
-                        </p>
+                    
+                    <!-- Route Summary Card -->
+                    <div id="routeSummaryCard" class="route-summary-card">
+                        <div class="route-summary-header">
+                            <div class="route-time-big" id="routeTimeBig">--</div>
+                            <div class="route-meta">
+                                <span id="routeDistanceMeta">-- km</span>
+                                <span class="separator">•</span>
+                                <span id="routeViaMeta">via Transit</span>
+                            </div>
+                        </div>
+                        <div class="fare-display">
+                            <div class="fare-item">
+                                <span class="fare-label">💵 Regular</span>
+                                <span class="fare-value" id="fareRegular">₱0.00</span>
+                            </div>
+                            <div class="fare-item student">
+                                <span class="fare-label">🎓 Student</span>
+                                <span class="fare-value" id="fareStudent">₱0.00</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="result-item">
-                        <label>Est. Time</label>
-                        <p id="calculatedTime">
-                            {% if calculated_time is not None %} {{ calculated_time|floatformat:0 }} min {% else %} -- min {% endif %}
-                        </p>
+                    
+                    <!-- Route Steps/Directions -->
+                    <div id="routeDirections" class="route-directions">
+                        <h5><i class="fa-solid fa-list-ol"></i> Directions</h5>
+                        <div id="routeStepsList" class="route-steps-list"></div>
                     </div>
-                    <div class="result-item">
-                        <label>Distance</label>
-                        <p id="calculatedDistance">
-                            {% if calculated_distance is not None %} {{ calculated_distance|floatformat:1 }} km {% else %} -- km {% endif %}
+                    
+                    <!-- Jeepney Route Suggestions -->
+                    <div id="alternativeRoutesContainer" class="alternative-routes-container" style="display: none;">
+                        <h5><i class="fa-solid fa-bus"></i> Recommended Jeepney Routes</h5>
+                        <p class="section-subtitle" style="font-size: 12px; color: #5f6368; margin-bottom: 12px;">
+                            Select a jeepney code to view the route on the map
                         </p>
+                        <ul id="alternativeRoutesList" class="alternative-routes-list"></ul>
                     </div>
                 </div>
 
-                <div id="alternativeRoutesContainer" style="display: none; margin-top: 15px; padding: 10px; background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 6px;">
-                    <h5 style="margin: 0 0 8px 0; color: #2e7d32; font-size: 14px;">
-                        <i class="fa-solid fa-route"></i> Suggested Jeepneys
-                    </h5>
-                    <ul id="alternativeRoutesList" style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: #333;">
-                    </ul>
-                </div>
                 <input type="hidden" name="fare" id="id_fare" value="{{ calculated_fare|default:'0.00' }}">
                 <input type="hidden" name="distance_km" id="id_distance_km" value="{{ calculated_distance|default:'' }}">
                 <input type="hidden" name="travel_time_minutes" id="id_travel_time_minutes" value="{{ calculated_time|default:'' }}">
@@ -255,134 +339,107 @@
               </div>
           </div>
 
+          <!-- Jeepney Suggestions Section (NEW TAB) -->
+          <div id="jeepneySuggestionsSection" style="display: none;">
+              <h4 style="color: #2e7d32; margin-bottom: 10px;">
+                  <i class="fa-solid fa-lightbulb"></i> Jeepney Route Suggestions
+              </h4>
+              <p style="font-size: 13px; color: #666; margin-bottom: 15px;">
+                  Community-contributed jeepney routes in Cebu City
+              </p>
+
+              <!-- Search/Filter -->
+              <div class="suggestions-filter" style="margin-bottom: 15px;">
+                  <input type="text" id="suggestionsSearchInput" class="form-control" placeholder="Search routes...">
+              </div>
+
+              <!-- Suggestions List -->
+              <div id="jeepneySuggestionsList" class="suggestions-list">
+                {% if all_routes %}
+                    {% for route in all_routes %}
+                        {% if route.transport_type == 'Jeepney' %}
+                            <div class="suggestion-card" data-code="{{ route.code|lower }}" data-origin="{{ route.origin|lower }}" data-dest="{{ route.destination|lower }}">
+                                <div class="suggestion-header">
+                                    <span class="jeepney-code">
+                                        <i class="fa-solid fa-bus"></i> {{ route.code }}
+                                    </span>
+                                    <span class="suggestion-time">{{ route.travel_time_minutes|floatformat:0 }} min</span>
+                                </div>
+                                <div class="suggestion-route">
+                                    <div class="route-point origin">
+                                        <i class="fa-solid fa-circle"></i>
+                                        <span>{{ route.origin }}</span>
+                                    </div>
+                                    <div class="route-line"></div>
+                                    <div class="route-point destination">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>{{ route.destination }}</span>
+                                    </div>
+                                </div>
+                                {% if route.notes %}
+                                <div class="suggestion-notes">
+                                    <i class="fa-solid fa-info-circle"></i> {{ route.notes }}
+                                </div>
+                                {% endif %}
+                                <div class="suggestion-footer">
+                                    <span class="suggestion-fare">₱{{ route.fare|floatformat:2 }}</span>
+                                    <div class="suggestion-actions">
+                                        <button type="button" class="btn-icon view-suggested-route" 
+                                            data-route-id="{{ route.id }}"
+                                            data-path="{{ route.route_path_coords|escapejs }}"
+                                            data-origin-lat="{{ route.origin_latitude }}"
+                                            data-origin-lon="{{ route.origin_longitude }}"
+                                            data-dest-lat="{{ route.destination_latitude }}"
+                                            data-dest-lon="{{ route.destination_longitude }}"
+                                            data-route-origin="{{ route.origin }}"
+                                            data-route-destination="{{ route.destination }}"
+                                            title="View on Map">
+                                            <i class="fa-solid fa-map"></i>
+                                        </button>
+                                        {% if user.is_authenticated %}
+                                        <button type="button" class="btn-icon save-suggested-route" 
+                                            data-route-id="{{ route.id }}"
+                                            title="Save Route">
+                                            <i class="fa-solid fa-heart"></i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="no-suggestions">
+                        <i class="fa-solid fa-bus" style="font-size: 32px; color: #ccc;"></i>
+                        <p>No jeepney routes available yet</p>
+                    </div>
+                {% endif %}
+              </div>
+          </div>
+
       </div> 
     </aside>
 
     <main class="map-area">
       <div id="map-loader" class="loader">Loading map...</div>
-      <div id="map-container">{{ map|safe }}</div>
+      <!-- Mapbox Map Container -->
+      <div id="mapbox-map"></div>
     </main>
-
-    <aside class="suggestions mobile-panel">
-      <div class="drag-handle"></div>
-
-      <div class="panel-content">
-          <h3><i class="fa-solid fa-lightbulb"></i> Jeepney Route Suggestions</h3>
-          <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Community-contributed jeepney routes</p>
-
-          <div id="dynamicSuggestions">
-            {% if all_routes %}
-                {% for route in all_routes %}
-                    {% if route.transport_type == 'Jeepney' %}
-                        <div class="journey-card">
-                            <div class="journey-header">
-                                <span class="segment jeepney-segment"><i class="fa-solid fa-bus"></i> {{ route.code }}</span>
-                                <div class="journey-time">{{ route.travel_time_minutes|floatformat:0 }} min</div>
-                            </div>
-                            <div class="journey-details">
-                                <p><strong>From:</strong> {{ route.origin }}</p>
-                                <p><strong>To:</strong> {{ route.destination }}</p>
-                                <p><strong>Note:</strong> {{route.notes}}</p>
-                                <p class="journey-fare">Php {{ route.fare|floatformat:2 }}</p>
-                            </div>
-                            <div style="display: flex; gap: 5px; margin-top: 8px;">
-                                <button type="button" class="btn btn-sm view-suggested-route" 
-                                    data-route-id="{{ route.id }}"
-                                    data-path="{{ route.route_path_coords|escapejs }}"
-                                    data-origin-lat="{{ route.origin_latitude }}"
-                                    data-origin-lon="{{ route.origin_longitude }}"
-                                    data-dest-lat="{{ route.destination_latitude }}"
-                                    data-dest-lon="{{ route.destination_longitude }}"
-                                    data-route-origin="{{ route.origin }}"
-                                    data-route-destination="{{ route.destination }}"
-                                    title="View"><i class="fa-solid fa-map"></i> View</button>
-                                    
-                                {% if user.is_authenticated %}
-                                <button type="button" class="btn btn-sm save-suggested-route" 
-                                    data-route-id="{{ route.id }}"
-                                    title="Save"><i class="fa-solid fa-heart"></i> Save</button>
-                                {% endif %}
-                            </div>
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            {% else %}
-                <div class="journey-card"><p style="text-align:center">No suggestions yet.</p></div>
-            {% endif %}
-          </div>
-
-          <hr style="margin: 20px 0;">
-
-          <h4><i class="fa-solid fa-share-nodes"></i> Suggest a Jeepney Route</h4>
-          {% if user.is_authenticated %}
-            <form id="suggestRouteForm" method="post" action="{% url 'suggest_route' %}">
-              {% csrf_token %}
-              <input type="hidden" name="form_type" value="suggest_route">
-              <input type="hidden" name="transport_type" value="Jeepney">
-              
-              <input type="hidden" id="suggest_origin_latitude" name="origin_latitude">
-              <input type="hidden" id="suggest_origin_longitude" name="origin_longitude">
-              <input type="hidden" id="suggest_destination_latitude" name="destination_latitude">
-              <input type="hidden" id="suggest_destination_longitude" name="destination_longitude">
-
-              <label for="suggest_origin">Route Origin</label>
-              <div class="input-group-wrapper">
-                  <input type="text" name="origin" id="suggest_origin" class="form-control" required placeholder="e.g., SM City Cebu">
-                  <div class="pin-controls" style="margin-top: 5px; display: flex; gap: 5px;">
-                      <button type="button" id="pinSuggestOriginBtn" class="btn btn-sm" style="flex:1;">
-                          <i class="fa-solid fa-map-pin"></i> Pin
-                      </button>
-                      <button type="button" id="detectSuggestLocationBtn" class="btn btn-sm" style="flex:1;">
-                          <i class="fa-solid fa-location-crosshairs"></i> Detect Location
-                      </button>
-                  </div>
-              </div>
-              
-              <label for="suggest_destination">Route Destination</label>
-              <div class="input-group-wrapper">
-                  <input type="text" name="destination" id="suggest_destination" class="form-control" required placeholder="e.g., Ayala Center">
-                  <div class="pin-controls" style="margin-top: 5px;">
-                      <button type="button" id="pinSuggestDestBtn" class="btn btn-sm" style="width: 100%;">
-                          <i class="fa-solid fa-map-pin"></i> Pin Destination
-                      </button>
-                  </div>
-              </div>
-              
-              <label for="suggest_code">Jeepney Code</label>
-              <select name="code" id="suggest_code" class="form-control" required>
-                <option value="">Select jeepney code</option>
-                {% for code_value, code_label in suggestion_form.code.field.choices %}
-                  <option value="{{ code_value }}">{{ code_label }}</option>
-                {% endfor %}
-              </select>
-              
-              <label for="suggest_notes">Route Details (Optional)</label>
-              <textarea name="notes" id="suggest_notes" rows="3" class="form-control"></textarea>
-              
-              <button type="submit" class="btn primary"><i class="fa-solid fa-paper-plane"></i> Submit Suggestion</button>
-            </form>
-          {% else %}
-            <div class="guest-restriction-notice">
-              <p style="font-size: 12px;">You must have an account to suggest a route.</p>
-              <button class="btn primary" disabled>Submit Suggestion</button>
-            </div>
-          {% endif %}
-            <button type="button" class="btn" id="resetSuggestBtn" style="background-color: #6c757d; color: white; flex: 1;">
-                  <i class="fa-solid fa-times"></i> Reset
-            </button>
-      </div> 
-    </aside>
 
   </div>
 
   <div class="mobile-tab-bar">
-    <button id="tabPlan" class="tab-btn active">
-      <i class="fa-solid fa-map-location-dot"></i>
-      <span>Plan Route</span>
+    <button id="tabPlan" class="tab-btn active" data-tab="plan">
+      <i class="fa-solid fa-route"></i>
+      <span>Plan</span>
     </button>
-    <button id="tabSuggestions" class="tab-btn">
-      <i class="fa-solid fa-lightbulb"></i>
-      <span>Suggestions</span>
+    <button id="tabExplore" class="tab-btn" data-tab="explore">
+      <i class="fa-solid fa-compass"></i>
+      <span>Explore</span>
+    </button>
+    <button id="tabJeepneys" class="tab-btn" data-tab="suggestions">
+      <i class="fa-solid fa-bus"></i>
+      <span>Jeepneys</span>
     </button>
   </div>
 
@@ -390,6 +447,9 @@
 
   <script src="{% static 'route_input/js/notif.js' %}"></script>
 
+  <!-- Mapbox GL JS -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js"></script>
+  
   <script src="{% static 'route_input/js/script.js' %}"></script>
 </body>
 </html>
